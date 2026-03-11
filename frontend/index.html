@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTrack - Advanced Inventory System</title>
+    <meta name="description" content="Premium web-based inventory tracking and management dashboard.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icon Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-box-open"></i>
+            NexTrack
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Products</a></li>
+            <li><a href="suppliers.html"><i class="fa-solid fa-truck-field"></i> Suppliers</a></li>
+            <li><a href="stock.html"><i class="fa-solid fa-right-left"></i> Stock Movement</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <header>
+            <h1>Overview Dashboard</h1>
+            <div class="user-profile">
+                <span style="color: var(--text-muted); font-size: 0.9rem;">Admin User</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <!-- KPI Metrics Grid -->
+        <section class="stats-grid" id="dashboard-stats">
+            <div class="glass-panel stat-card">
+                <div class="stat-title">Total Products</div>
+                <div class="stat-value" id="total-products">--</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <div class="stat-title">Low Stock Alerts</div>
+                <div class="stat-value" id="low-stock-count" style="color: var(--danger)">--</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <div class="stat-title">Total Suppliers</div>
+                <div class="stat-value" id="total-suppliers">--</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <div class="stat-title">Recent Transactions</div>
+                <div class="stat-value" id="total-transactions">--</div>
+            </div>
+        </section>
+
+        <!-- Dynamic Content Sections -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+            <!-- Low Stock Table -->
+            <section class="glass-panel">
+                <h2 style="margin-bottom: 1rem; font-size: 1.2rem;">Low Stock Alerts</h2>
+                <div class="table-responsive">
+                    <table id="low-stock-table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>In Stock</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                            <tr><td colspan="4" style="text-align:center; color: var(--text-muted);">Loading Data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="glass-panel">
+                <h2 style="margin-bottom: 1rem; font-size: 1.2rem;">Quick Actions</h2>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <button onclick="window.location.href='products.html'"><i class="fa-solid fa-plus"></i> Add New Product</button>
+                    <button onclick="window.location.href='stock.html'" style="background: var(--surface-dark); border: 1px solid var(--primary-color)"><i class="fa-solid fa-arrow-right-arrow-left"></i> Record Stock Mvt.</button>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="js/script.js"></script>
+    <!-- Page specific logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDashboardStats();
+        });
+    </script>
+</body>
+</html>

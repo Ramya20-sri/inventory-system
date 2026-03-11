@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers | NexTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><i class="fa-solid fa-box-open"></i> NexTrack</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Products</a></li>
+            <li><a href="suppliers.html" class="active"><i class="fa-solid fa-truck-field"></i> Suppliers</a></li>
+            <li><a href="stock.html"><i class="fa-solid fa-right-left"></i> Stock Movement</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>Supplier Management</h1>
+            <div class="user-profile"><div class="avatar">A</div></div>
+        </header>
+
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+            <!-- Add Supplier Form -->
+            <section class="glass-panel" style="height: fit-content;">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.2rem;"><i class="fa-solid fa-user-plus"></i> Add Supplier</h2>
+                <form id="add-supplier-form" onsubmit="handleAddSupplier(event)">
+                    <div class="form-group">
+                        <label>Supplier Name <span style="color:red">*</span></label>
+                        <input type="text" name="supplier_name" required placeholder="Vendor Co.">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" placeholder="(123) 456-7890">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="contact@vendor.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Physical Address</label>
+                        <textarea name="address" rows="3" style="background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.75rem 1rem; border-radius: 0.5rem; outline: none; width:100%; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" style="width: 100%; margin-top: 1rem;"><i class="fa-solid fa-check"></i> Save Supplier</button>
+                </form>
+            </section>
+
+            <!-- Suppliers Table -->
+            <section class="glass-panel">
+                <h2 style="margin-bottom: 1rem; font-size: 1.2rem;">Directory</h2>
+                <div class="table-responsive">
+                    <table id="suppliers-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                            <tr><td colspan="5" style="text-align:center;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadSuppliers);
+    </script>
+</body>
+</html>
